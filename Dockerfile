@@ -7,7 +7,9 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+
+RUN /opt/conda/bin/pip install --upgrade pip && \
+    /opt/conda/bin/pip install --no-cache-dir -r requirements.txt
 
 COPY handler.py .
 
